@@ -5,7 +5,6 @@
     "appName": "Alice AI",
     "appType": "app",
     "version": { "code": 1, "name": "1.0.0" },
-    "icon": "icon.png",
     "vender": "nikita",
     "description": "Gemini AI Assistant"
   },
