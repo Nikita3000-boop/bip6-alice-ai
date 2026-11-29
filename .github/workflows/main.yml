@@ -9,9 +9,9 @@ jobs:
         with:
           node-version: 22
       - run: |
-          [ -f app.js ] || echo "App({ onCreate() {}, onDestroy() {} })" > app.js
+          [ -f app.js ] || printf 'App({ onCreate() {}, onDestroy() {} })\n' > app.js
           mkdir -p assets
-          [ -f assets/icon.png ] || python3 -c 'import zlib,struct; w=h=100; raw=b"".join(b"\x00"+b"\x1e\x88\xe5\xff"*w for _ in range(h)); chunk=lambda t,d: struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff); open("assets/icon.png","wb").write(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,6,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b""))'
+          [ -f assets/icon.png ] || node -e "require('fs').writeFileSync('assets/icon.png', Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'))"
       - run: npm install
       - run: npm install -g @zeppos/zeus-cli
       - run: zeus build
