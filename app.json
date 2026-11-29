@@ -37,7 +37,12 @@
       },
       "platforms": [
         {
-          "st": "r"
+          "name": "bip6",
+          "deviceSource": 8585218
+        },
+        {
+          "name": "bip6w",
+          "deviceSource": 8585219
         }
       ],
       "designWidth": 390
