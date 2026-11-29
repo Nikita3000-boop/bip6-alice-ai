@@ -1,11 +1,13 @@
-name: Build
+name: Build Zepp App
 on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "App({})" > app.js && npm i && npm i -g @zeppos/zeus-cli && zeus build
+      - run: npm install
+      - run: npm install -g @zeppos/zeus-cli
+      - run: zeus build
       - uses: actions/upload-artifact@v4
         with:
           name: bip6-alice-build
