@@ -1,0 +1,7 @@
+{
+  "name": "bip6-alice-ai",
+  "version": "1.0.0",
+  "dependencies": {
+    "@zeppos/zml": "^0.0.17"
+  }
+}
