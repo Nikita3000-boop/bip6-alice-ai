@@ -20,12 +20,13 @@ jobs:
 
       - name: Prepare icon
         run: |
-          mkdir -p assets
+          mkdir -p assets assets/bip6
           cp Screenshot_20261129-223309.png assets/icon.png
+          cp Screenshot_20261129-223309.png assets/bip6/icon.png
           node -e '
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
-            cfg.app.icon = "assets/icon.png";
+            cfg.app.icon = "icon.png";
             fs.writeFileSync("app.json", JSON.stringify(cfg, null, 2));
           '
 
