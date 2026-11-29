@@ -42,7 +42,8 @@ jobs:
       - name: Generate QR Code for Zepp
         run: |
           ZAB_FILE=$(find dist -name "*.zab" | head -n 1)
-          URL=$(curl -s -F "file=@$ZAB_FILE" https://0x0.st)
+          RESP=$(curl -s -F "file=@$ZAB_FILE" https://tmpfiles.org/api/v1/upload)
+          URL=$(echo "$RESP" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data.url.replace("tmpfiles.org/", "tmpfiles.org/dl/"));')
           echo "Download URL: $URL"
           npx qrcode-terminal "$URL"
 
