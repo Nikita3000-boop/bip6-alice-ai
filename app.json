@@ -37,12 +37,20 @@
       },
       "platforms": [
         {
-          "name": "bip6",
-          "deviceSource": 8585218
+          "name": "active",
+          "deviceSource": 8454400
         },
         {
-          "name": "bip6w",
-          "deviceSource": 8585219
+          "name": "active_w",
+          "deviceSource": 8454401
+        },
+        {
+          "name": "gts4",
+          "deviceSource": 7995648
+        },
+        {
+          "name": "gts4_w",
+          "deviceSource": 7995649
         }
       ],
       "designWidth": 390
