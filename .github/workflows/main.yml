@@ -1,5 +1,7 @@
 name: Build Zepp App
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -8,17 +10,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: |
-          [ -f app.js ] || printf 'App({ onCreate() {}, onDestroy() {} })\n' > app.js
-          mkdir -p assets
-          [ -f assets/icon.png ] || node -e "require('fs').writeFileSync('assets/icon.png', Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'))"
+      - run: echo "App({})" > app.js
       - run: npm install
       - run: npm install -g @zeppos/zeus-cli
       - run: zeus build
       - uses: actions/upload-artifact@v4
         with:
           name: bip6-alice-build
-          path: |
-            **/*.zab
-            **/*.zpk
-            
+          path: dist/
+          
