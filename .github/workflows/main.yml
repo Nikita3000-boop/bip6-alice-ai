@@ -39,6 +39,13 @@ jobs:
       - name: Build Zepp OS package
         run: zeus build
 
+      - name: Generate QR Code for Zepp
+        run: |
+          ZAB_FILE=$(find dist -name "*.zab" | head -n 1)
+          URL=$(curl -s -F "file=@$ZAB_FILE" https://0x0.st)
+          echo "Download URL: $URL"
+          npx qrcode-terminal "$URL"
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
