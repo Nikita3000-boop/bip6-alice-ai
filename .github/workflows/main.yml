@@ -26,9 +26,29 @@ jobs:
           mkdir -p assets assets/bip6
           cp Screenshot_20261129-223309.png assets/icon.png
           cp Screenshot_20261129-223309.png assets/bip6/icon.png
-          node -e '
-            const fs = require("fs");
-            const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
-            cfg.app.icon = "icon.png";
-            fs.writeFileSync("app.json", JSON.stringify(
-            
+          node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync("app.json","utf8")); c.app.icon="icon.png"; fs.writeFileSync("app.json",JSON.stringify(c,null,2));'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Zeus CLI
+        run: npm install -g @zeppos/zeus-cli
+
+      - name: Build Zepp OS package
+        run: zeus build
+
+      - name: Rename zab file
+        run: |
+          ZAB_FILE=$(find dist -name "*.zab" | head -n 1)
+          cp "$ZAB_FILE" dist/alice_ai.zab
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          files: dist/alice_ai.zab
+
+      - name: Show Zepp QR Link
+        run: |
+          echo "zpkd1://github.com/${{ github.repository }}/releases/download/v1.0.0/alice_ai.zab"
+          
