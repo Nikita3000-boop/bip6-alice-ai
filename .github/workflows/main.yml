@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,29 +30,5 @@ jobs:
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
             cfg.app.icon = "icon.png";
-            fs.writeFileSync("app.json", JSON.stringify(cfg, null, 2));
-          '
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Install Zeus CLI
-        run: npm install -g @zeppos/zeus-cli
-
-      - name: Build Zepp OS package
-        run: zeus build
-
-      - name: Generate QR Code for Zepp
-        run: |
-          ZAB_FILE=$(find dist -name "*.zab" | head -n 1)
-          RESP=$(curl -s -F "file=@$ZAB_FILE" https://tmpfiles.org/api/v1/upload)
-          URL=$(echo "$RESP" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data.url.replace("tmpfiles.org/", "tmpfiles.org/dl/"));')
-          echo "Download URL: $URL"
-          npx qrcode-terminal "$URL"
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: bip6-alice-build
-          path: dist/
-          
+            fs.writeFileSync("app.json", JSON.stringify(
+            
