@@ -31,24 +31,5 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install Zeus CLI
-        run: npm install -g @zeppos/zeus-cli
-
-      - name: Build Preview Package
-        run: |
-          timeout 20s zeus preview < /dev/null || true
-          ZPK_FILE=$(find . -maxdepth 4 -name "*.zpk" | head -n 1)
-          echo "Found preview package: $ZPK_FILE"
-          mkdir -p release_out
-          cp "$ZPK_FILE" release_out/alice_ai.zpk
-
-      - name: Publish Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0
-          files: release_out/alice_ai.zpk
-
-      - name: Show Zepp QR Link
-        run: |
-          echo "zpkd1://github.com/${{ github.repository }}/releases/download/v1.0.0/alice_ai.zpk"
-          
+      - name:
+      
